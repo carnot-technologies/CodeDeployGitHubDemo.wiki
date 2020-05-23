@@ -1,4 +1,2 @@
-- [[ Welcome ]]
-- Motivation
-  - [[ Why CICD ]]
-  - [[ What is CICD ]]
+- [[ Home ]]
+- [[ Motivation ]]
