@@ -1,6 +1,6 @@
 Below is the process to setup continuous deployment to AWS EC2 instance with source code in github.
 
-1. Create IAM roles (if not already created)
+### 1. Create IAM roles (if not already created)
    * **CodeDeploy Service Role** -- This role gives codedeploy access to target instances (EC2 / lambda). It also provides cloudwatch, SNS access for alerts & notification
       * Go to [IAM roles](https://console.aws.amazon.com/iam/home?region=us-east-2#/roles) and click on create role
       * Select CodeDeploy service and CodeDeploy use case for deployment to EC2
@@ -10,9 +10,9 @@ Below is the process to setup continuous deployment to AWS EC2 instance with sou
       * Create a new role selecting EC2 service with AmazonS3ReadOnlyAccess policy
       * Add tags if required, give appropriate name and create the role   
    
-2. Create / attach the target EC2 instance with the IAM role #2  
+### 2. Create / attach the target EC2 instance with the IAM role #2  
    
-3. ssh into the EC2 instance and run following code  
+### 3. ssh into the EC2 instance and run following code  
   
    ```
 	#!/bin/bash
@@ -31,13 +31,13 @@ Below is the process to setup continuous deployment to AWS EC2 instance with sou
    The status should look something like this -- `The AWS CodeDeploy agent is running with pid xxxx`  
    Refer FAQ if you get 0 pid 
    
-4. To the github source code repository, add appsec.yml
+### 4. To the github source code repository, add appsec.yml
    * Specify source of the file / directory that needs to be synced to AWS instance
    * Specify destination absolute path on the AWS instance where source needs to be synced
    * Add the dependency installation script in AfterInstall
    * Specify the instructions to start / reload server in AfterInstall
    
-5. Create [CodeDeploy Application](https://us-east-2.console.aws.amazon.com/codesuite/codedeploy/applications?region=us-east-2)
+### 5. Create [CodeDeploy Application](https://us-east-2.console.aws.amazon.com/codesuite/codedeploy/applications?region=us-east-2)
    * Select EC2 / On-premises as the compute platform and create the application   
     
-6. 
+### 6. Create Deployment group
