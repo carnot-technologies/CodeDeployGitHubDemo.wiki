@@ -66,5 +66,17 @@ Steps --
 ***   
    
 ### CodePipeline
-Go to [AWS CodePipeline](https://us-east-2.console.aws.amazon.com/codesuite/codepipeline/pipeline/new?region=us-east-2) and create a new pipeline
-   * In the source provider, select github with 
+Go to [AWS CodePipeline](https://us-east-2.console.aws.amazon.com/codesuite/codepipeline/pipeline/new?region=us-east-2) and create a new pipeline   
+Steps --
+* In the source provider, select github as the source provider
+* Connect to github, select the repository & branch
+* Use the recommended github webhooks which ensure fastest deployment compared to AWS Pipeline. The difference between the two is the same difference as any trigger v/s polling mechanisms.
+* For the simplest setup, skip build stage
+* Select AWS CodeDeploy as the deploy provider and input the application, deployment group details created earlier.
+* Create pipeline   
+***
+   
+**Congratulations!** your simplest pipeline for EC2 CodeDeploy is ready.  
+On any new change commited to your source repo, you should see pipeline getting triggered automatically.   
+   
+![Basic CodePipeline](https://docs.aws.amazon.com/codepipeline/latest/userguide/images/codepipeline-view-pipeline-pol.png)
