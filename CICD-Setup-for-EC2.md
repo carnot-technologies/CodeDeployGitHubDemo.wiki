@@ -9,4 +9,5 @@ Below is the process to setup continuous deployment to AWS EC2 instance with sou
       * To understand where S3 came into picture, we need to understand how codedeploy works. Check this page for a short brief. <>
       * Create a new role selecting EC2 service with AmazonS3ReadOnlyAccess policy
       * Add tags if required, give appropriate name and create the role
-
+   
+2. Attach EC2 instance with the IAM role #2
