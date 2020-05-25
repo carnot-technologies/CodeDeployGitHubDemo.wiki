@@ -21,8 +21,8 @@ Below picture demonstrates a typical development cycle.
 This entire process can be automated to save the headache of manual work after each change.   
 **AWS CodePipeline** is the automation-manager.  
 
-For 1, AWS provides **CodeCommit** as the version control software which is built on top of github. However, we are using github.  
+For 1, AWS provides **CodeCommit** as the version control software which is built on top of github. However, we are continuing to use github directly which is also supported by AWS CICD.  
 For 2 & 3, AWS provides **CodeBuild** where we can add our own test criteria.  
-For 4 & 5, AWS provides **CodeDeploy** where we can choose the environment (dev/staging/prod) and deployment groups (EC2 / Lambda / ASG instances).
+For 4 & 5, AWS provides **CodeDeploy** where we can choose the environment (dev/staging/prod) and deployment groups (EC2 / Lambda / ASG instances). CodeDeploy also supports rollback feature which can be used to go back to a stable deployment if something was wrong with the latest one.
 
 All the automation configuration can be customized through AWS CodePipeline
