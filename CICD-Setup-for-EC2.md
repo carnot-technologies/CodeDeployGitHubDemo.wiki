@@ -12,7 +12,8 @@ Below is the process to setup continuous deployment to AWS EC2 instance with sou
    
 2. Create / attach the target EC2 instance with the IAM role #2  
    
-3. ssh into the EC2 instance and run following code
+3. ssh into the EC2 instance and run following code  
+  
    ```
 	#!/bin/bash
 		
@@ -29,3 +30,11 @@ Below is the process to setup continuous deployment to AWS EC2 instance with sou
    ```
    The status should look something like this -- `The AWS CodeDeploy agent is running with pid xxxx`  
    Refer FAQ if you get 0 pid 
+   
+4. To the github source code repository, add appsec.yml
+   * Specify source of the file / directory that needs to be synced to AWS instance
+   * Specify destination absolute path on the AWS instance where source needs to be synced
+   * Add the dependency installation script in AfterInstall
+   * Specify the instructions to start / reload server in AfterInstall
+   
+5. Create [CodeDeploy Application](https://us-east-2.console.aws.amazon.com/codesuite/codedeploy/applications?region=us-east-2)
