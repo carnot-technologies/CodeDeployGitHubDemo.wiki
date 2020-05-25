@@ -1,5 +1,5 @@
 
-### Create IAM roles    
+### 🔑 Create IAM roles     
 If below roles don't exist in you IAM, create them   
     
 **CodeDeploy Service Role**  
@@ -20,7 +20,7 @@ Steps --
 * Add tags if required, give appropriate name and create the role   
 ***   
    
-### EC2 setup   
+### 💻  EC2 setup    
    
 If the target EC2 instance is not created, create it and attach the EC2 IAM role (IAM Role #2 in above step)   
     
@@ -44,7 +44,7 @@ Next, ssh into the instance & install code deploy agent. Run below commands to d
    Refer FAQ if you get 0 pid 
 ***   
    
-### appsec.yml  
+### 📝 appsec.yml    
 To the github source code repository, add appspec.yml. This yml file tells CodeDeploy about the which code needs to be deployed and how.
 Populate the yml with below information
 * Specify source of the file / directory that needs to be synced to AWS instance
@@ -53,7 +53,7 @@ Populate the yml with below information
 * Specify the instructions to start / reload server in AfterInstall
 ***   
    
-### CodeDeploy
+### ⤴️ CodeDeploy
 Go to [CodeDeploy Application](https://us-east-2.console.aws.amazon.com/codesuite/codedeploy/applications?region=us-east-2). Select EC2 / On-premises as the compute platform and create the application   
     
   
@@ -65,7 +65,7 @@ Steps --
    * For the simplest configuration, load balancing & rollbacks can be disabled   
 ***   
    
-### CodePipeline
+### 🎞️ CodePipeline 
 Go to [AWS CodePipeline](https://us-east-2.console.aws.amazon.com/codesuite/codepipeline/pipeline/new?region=us-east-2) and create a new pipeline   
 Steps --
 * In the source provider, select github as the source provider
@@ -76,7 +76,7 @@ Steps --
 * Create pipeline   
 ***
    
-**Congratulations!** your simplest pipeline for EC2 CodeDeploy is ready.  
+** 👑 Congratulations!** your simplest pipeline for EC2 CodeDeploy is ready.  
 On any new change commited to your source repo, you should see pipeline getting triggered automatically.   
    
 ![Basic CodePipeline](https://docs.aws.amazon.com/codepipeline/latest/userguide/images/codepipeline-view-pipeline-pol.png)
