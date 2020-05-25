@@ -38,3 +38,6 @@ Below is the process to setup continuous deployment to AWS EC2 instance with sou
    * Specify the instructions to start / reload server in AfterInstall
    
 5. Create [CodeDeploy Application](https://us-east-2.console.aws.amazon.com/codesuite/codedeploy/applications?region=us-east-2)
+   * Select EC2 / On-premises as the compute platform and create the application   
+    
+6. 
