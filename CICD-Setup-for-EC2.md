@@ -1,6 +1,6 @@
 Below is the process to setup continuous deployment to AWS EC2 instance with source code in github.
 
-### Create IAM roles (if not already created)
+### 1. Create IAM roles (if not already created)
    * **CodeDeploy Service Role** -- This role gives codedeploy access to target instances (EC2 / lambda). It also provides cloudwatch, SNS access for alerts & notification
       * Go to [IAM roles](https://console.aws.amazon.com/iam/home?region=us-east-2#/roles) and click on create role
       * Select CodeDeploy service and CodeDeploy use case for deployment to EC2
