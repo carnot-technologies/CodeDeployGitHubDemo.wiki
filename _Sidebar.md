@@ -1,2 +1,3 @@
 - [[ Home ]]
 - [[ Background ]]
+- [[ CICD Setup for EC2 ]]
