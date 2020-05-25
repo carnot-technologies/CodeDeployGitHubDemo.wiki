@@ -23,4 +23,4 @@ This entire process can be automated to save the headache of manual work after e
 
 For 1, AWS provides **CodeCommit** as the version control software which is built on top of github. However, we are using github.  
 For 2 & 3, AWS provides **CodeBuild** where we can add our own test criteria.  
-For 4 & 5, AWS provides **CodeDeploy** where we can choose the environment (dev/staging/prod) and deployment groups (EC2 / Lambda / ASG) target instances.
+For 4 & 5, AWS provides **CodeDeploy** where we can choose the environment (dev/staging/prod) and deployment groups (EC2 / Lambda / ASG instances).
