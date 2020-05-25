@@ -1,6 +1,6 @@
 Below is the process to setup continuous deployment to AWS EC2 instance with source code in github.
 
-### 1. Create IAM roles (if not already created)
+### Create IAM roles (if not already created)
    * **CodeDeploy Service Role** -- This role gives codedeploy access to target instances (EC2 / lambda). It also provides cloudwatch, SNS access for alerts & notification
       * Go to [IAM roles](https://console.aws.amazon.com/iam/home?region=us-east-2#/roles) and click on create role
       * Select CodeDeploy service and CodeDeploy use case for deployment to EC2
@@ -41,7 +41,11 @@ Below is the process to setup continuous deployment to AWS EC2 instance with sou
    * Select EC2 / On-premises as the compute platform and create the application   
     
 ### 6. Create Deployment group
+   * Under the created application, go to deployment groups tab
    * Add a name & select IAM role #1
    * Select in-place deployment for maintaining the instance (There is option to select blue-green deployment which will create new instances against a load balancer and de-register original ones)
    * Select Amazon EC2 instances with default deployment settings
-   * For the simplest configuration, load balancing & rollbacks can be disabled
+   * For the simplest configuration, load balancing & rollbacks can be disabled   
+   
+### 7. Create [AWS CodePipeline](https://us-east-2.console.aws.amazon.com/codesuite/codepipeline/pipeline/new?region=us-east-2)
+   * In the source provider, select github with 
