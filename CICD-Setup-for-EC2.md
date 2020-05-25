@@ -41,3 +41,7 @@ Below is the process to setup continuous deployment to AWS EC2 instance with sou
    * Select EC2 / On-premises as the compute platform and create the application   
     
 ### 6. Create Deployment group
+   * Add a name & select IAM role #1
+   * Select in-place deployment for maintaining the instance (There is option to select blue-green deployment which will create new instances against a load balancer and de-register original ones)
+   * Select Amazon EC2 instances with default deployment settings
+   * For the simplest configuration, load balancing & rollbacks can be disabled
