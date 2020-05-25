@@ -19,8 +19,10 @@ Below picture demonstrates a typical development cycle.
 5. Finally, once all stability is proven & testing is done, we want these changes to be deployed to production server.
 
 This entire process can be automated to save the headache of manual work after each change.   
-**AWS Code Pipeline** is the automation-manager.  
+**AWS CodePipeline** is the automation-manager.  
 
 For 1, AWS provides **CodeCommit** as the version control software which is built on top of github. However, we are using github.  
 For 2 & 3, AWS provides **CodeBuild** where we can add our own test criteria.  
 For 4 & 5, AWS provides **CodeDeploy** where we can choose the environment (dev/staging/prod) and deployment groups (EC2 / Lambda / ASG instances).
+
+All the automation configuration can be customized through AWS CodePipeline
