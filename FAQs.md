@@ -13,3 +13,8 @@ This happens if the new change detected by github is already present on target i
 The option to overwrite target files is not present inside pipeline.  
 The solution is to either create a manual deployment from the CodeDeploy application or remove the file from EC2 and release the CodePipeline again  
 ***
+  
+### ❓ HEALTH_CONSTRAINTS Error Code
+The error message would be "The overall deployment failed because too many individual instances failed deployment, too few healthy instances are available for deployment, or some instances in your deployment group are experiencing problems."    
+This usually means that the health check constraints failed. One possible reason could be that correct IAM role was not attached to EC2 instance.
+***
