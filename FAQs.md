@@ -16,5 +16,5 @@ The solution is to either create a manual deployment from the CodeDeploy applica
   
 ### ❓ HEALTH_CONSTRAINTS Error Code
 The error message would be "The overall deployment failed because too many individual instances failed deployment, too few healthy instances are available for deployment, or some instances in your deployment group are experiencing problems."    
-This usually means that the health check constraints failed. One possible reason could be that correct IAM role was not attached to EC2 instance.
+This usually means that the health check constraints failed. One possible reason could be that correct IAM role is not attached to EC2 instance. (Note, a restart of the instance is required after attaching any new IAM role)
 ***
