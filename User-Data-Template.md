@@ -65,6 +65,9 @@ sudo systemctl enable <service file name>.service
 ```
 sudo my_venv/bin/pip install boto3
 sudo my_venv/bin/pip install boto
+mkdir .aws
+printf "[default]\nregion = <region-name>" > .aws/config
+printf "[default]\naws_access_key_id = <access key ID>\naws_secret_access_key = <secret key>" > .aws/credentials
 su ec2-user bash -c '(crontab -l ; echo "*/1 * * * * source my_venv/bin/activate && source final_config_env && python <env var sync script absolute path>") 2>&1 | grep -v "no crontab" | sort | uniq | crontab -'
 ```
 
