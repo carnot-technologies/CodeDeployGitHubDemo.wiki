@@ -1,4 +1,5 @@
 - [[ Home ]]
 - [[ Background ]]
 - [[ CICD Setup for EC2 ]]
+- [[ User Data Template ]]
 - [[ FAQs ]]
