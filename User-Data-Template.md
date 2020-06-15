@@ -52,7 +52,7 @@ sudo yum install -y libpq-dev python-dev
 sudo pip install psycopg2
 ```
 
-# Add systemd service
+## Add systemd service
 ```
 printf "[Unit]\nDescription=<description for systemd service>\nAfter=network.target" > /lib/systemd/system/<service file name>.service
 printf "\n\n[Service]\nExecStart=/bin/sh -c 'source /home/ec2-user/my_venv/bin/activate && source /home/ec2-user/final_config_env && /home/ec2-user/my_venv/bin/python3 <python file absolute path>'\n" | tee -a /lib/systemd/system/<service file name>.service
@@ -61,14 +61,14 @@ printf "\n\n[Install]\nWantedBy=multi-user.target" | tee -a /lib/systemd/system/
 sudo systemctl enable <service file name>.service
 ```
 
-# Env var sync
+## Env var sync
 ```
 sudo my_venv/bin/pip install boto3
 sudo my_venv/bin/pip install boto
 su ec2-user bash -c '(crontab -l ; echo "*/1 * * * * source my_venv/bin/activate && source final_config_env && python <env var sync script absolute path>") 2>&1 | grep -v "no crontab" | sort | uniq | crontab -'
 ```
 
-# CodeDeploy Agent
+## CodeDeploy Agent
 ```
 sudo yum update -y
 sudo yum install -y ruby
